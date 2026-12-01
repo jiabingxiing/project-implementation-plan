@@ -1,0 +1,29 @@
+set shell := ["pwsh", "-NoProfile", "-Command"]
+
+default:
+    @just --list
+
+setup:
+    uv sync --group dev
+
+fmt:
+    uv run ruff format .
+    uv run ruff check . --fix
+
+lint:
+    uv run ruff check .
+
+typecheck:
+    uv run mypy src
+
+test:
+    uv run pytest -m "not slow"
+
+test-all:
+    uv run pytest
+
+build:
+    uv build
+
+clean:
+    Remove-Item -Recurse -Force -ErrorAction SilentlyContinue .pytest_cache, .ruff_cache, .mypy_cache, build, dist

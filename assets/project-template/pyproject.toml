@@ -1,0 +1,54 @@
+[project]
+name = "{{package}}"
+version = "0.1.0"
+description = "{{description}}"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["pyyaml>=6.0"]
+
+[project.optional-dependencies]
+cv = ["numpy>=2.0", "Pillow>=11.0"]
+serve = ["fastapi>=0.115", "uvicorn>=0.34"]
+export = ["onnx>=1.17", "onnxruntime>=1.20"]
+
+[dependency-groups]
+dev = ["pytest>=8.3", "pytest-cov>=6.0", "ruff>=0.9", "mypy>=1.14"]
+
+[project.scripts]
+{{package}} = "{{package}}.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/{{package}}"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+# 中文注释/字符串会被 RUF001-003 判为“歧义全角标点”，与中文项目冲突，故关闭。
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["{{package}}"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q --strict-markers"
+markers = ["slow: 慢用例，默认不选；用 -m slow 选中"]
+
+[tool.coverage.run]
+source = ["src"]
+branch = true
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src"]
+warn_unused_configs = true
+ignore_missing_imports = true

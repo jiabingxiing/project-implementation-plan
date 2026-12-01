@@ -1,0 +1,49 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.uv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- 数据（不入库） ---
+data/*
+!data/README.md
+!data/.gitkeep
+*.csv
+*.parquet
+*.npy
+*.npz
+*.h5
+
+# --- 模型权重与导出 ---
+weights/
+outputs/
+runs/
+wandb/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.engine
+
+# --- 日志与临时 ---
+logs/
+tmp/
+*.log
+.ipynb_checkpoints/
+
+# --- 本机路径映射（含宿主盘符/用户名，不入库） ---
+configs/paths.local.yaml
+
+# --- 系统 ---
+.DS_Store
+Thumbs.db
+desktop.ini
